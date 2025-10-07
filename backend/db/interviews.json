@@ -1,0 +1,56 @@
+[
+  {
+    "id": "interview-1759064689814",
+    "title": "abc",
+    "description": "aoaiofo",
+    "rounds": [
+      {
+        "name": "mcq",
+        "type": "mcq",
+        "duration": 30,
+        "description": "",
+        "id": "round-1759064667318"
+      },
+      {
+        "name": "code",
+        "type": "coding",
+        "duration": 30,
+        "description": "",
+        "id": "round-1759064673076"
+      }
+    ],
+    "candidateIds": [
+      "candidate-1756920181874"
+    ],
+    "companyId": "company-1756918703463",
+    "status": "active",
+    "createdAt": "2025-09-28T13:04:49.814Z"
+  },
+  {
+    "id": "interview-1759730240686",
+    "title": "abcd",
+    "description": "abcd",
+    "rounds": [
+      {
+        "name": "a",
+        "type": "mcq",
+        "duration": 30,
+        "description": "",
+        "id": "round-1759730215082-28fqrj42l"
+      },
+      {
+        "name": "aaa",
+        "type": "coding",
+        "duration": 30,
+        "description": "",
+        "id": "round-1759730238016-mk4afgbw3"
+      }
+    ],
+    "candidateIds": [
+      "candidate-1756920181874"
+    ],
+    "companyId": "company-1756918703463",
+    "status": "active",
+    "createdAt": "2025-10-06T05:57:20.686Z"
+  }
+]

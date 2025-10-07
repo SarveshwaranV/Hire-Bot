@@ -1,0 +1,239 @@
+[
+  {
+    "id": "question-1756920254914",
+    "roundId": "round-1756920221329",
+    "type": "mcq",
+    "question": "ainaininai",
+    "options": [
+      "biaia",
+      "abiia",
+      "aonc",
+      "iaoaooan"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-03T17:24:14.914Z"
+  },
+  {
+    "id": "question-1756961420018",
+    "roundId": "round-1756960184056",
+    "type": "mcq",
+    "question": "akjncakka",
+    "options": [
+      "a",
+      "aa",
+      "aaa",
+      "aaaa"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-04T04:50:20.018Z"
+  },
+  {
+    "id": "question-1756961464518",
+    "roundId": "round-1756960193882",
+    "type": "coding",
+    "question": "abajab",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "abjajjab",
+        "output": "123",
+        "description": ""
+      }
+    ],
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-04T04:51:04.518Z"
+  },
+  {
+    "id": "question-1759056796042",
+    "roundId": "round-1759056691198",
+    "type": "coding",
+    "question": "1. Reverse a String\n\nProblem:\nGiven a string s, return the string reversed\n\nInput: \"hello\"\nOutput: \"olleh\"\n\nInput: \"abcd\"\nOutput: \"dcba\"\n\nInput: \"a\"\nOutput: \"a\"\n",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "hello",
+        "output": "olleh",
+        "description": ""
+      },
+      {
+        "input": "abcd",
+        "output": "dcba",
+        "description": ""
+      }
+    ],
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T10:53:16.042Z"
+  },
+  {
+    "id": "question-1759056904474",
+    "roundId": "round-1759056876435",
+    "type": "coding",
+    "question": "1. Reverse a String\n\nProblem:\nGiven a string s, return the string reversed",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "abc",
+        "output": "cba",
+        "description": ""
+      },
+      {
+        "input": "hello",
+        "output": "olleh",
+        "description": ""
+      }
+    ],
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T10:55:04.474Z"
+  },
+  {
+    "id": "question-1759057485056",
+    "roundId": "round-1759057459486",
+    "type": "coding",
+    "question": "1. Reverse a String\n\nProblem:\nGiven a string s, return the string reversed",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "hello",
+        "output": "olleh",
+        "description": ""
+      }
+    ],
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T11:04:45.057Z"
+  },
+  {
+    "id": "question-1759057572251",
+    "roundId": "round-1759057548950",
+    "type": "coding",
+    "question": "1. Reverse a String\n\nProblem:\nGiven a string s, return the string reversed",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "hello",
+        "output": "olleh",
+        "description": ""
+      }
+    ],
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T11:06:12.251Z"
+  },
+  {
+    "id": "question-1759064707361",
+    "roundId": "round-1759064667318",
+    "type": "mcq",
+    "question": "naiuhawohoaw",
+    "options": [
+      "anajoaha",
+      "uhaia",
+      "annai",
+      "ainihihia"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T13:05:07.361Z"
+  },
+  {
+    "id": "question-1759064725080",
+    "roundId": "round-1759064667318",
+    "type": "mcq",
+    "question": "uiggigi",
+    "options": [
+      "a",
+      "b",
+      "v",
+      "x"
+    ],
+    "correctAnswer": 2,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T13:05:25.080Z"
+  },
+  {
+    "id": "question-1759064751434",
+    "roundId": "round-1759064673076",
+    "type": "coding",
+    "question": "reverse a string",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "hello",
+        "output": "hello",
+        "description": ""
+      }
+    ],
+    "difficulty": "medium",
+    "points": 5,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-09-28T13:05:51.434Z"
+  },
+  {
+    "id": "question-1759730266780",
+    "roundId": "round-1759730238016-mk4afgbw3",
+    "type": "coding",
+    "question": "aada",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "aabb",
+        "output": "bbaa",
+        "description": ""
+      }
+    ],
+    "difficulty": "medium",
+    "points": 10,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-06T05:57:46.780Z"
+  },
+  {
+    "id": "question-1759734378529",
+    "roundId": "round-1759730215082-28fqrj42l",
+    "type": "mcq",
+    "question": "ajnnknaknka",
+    "options": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-06T07:06:18.529Z"
+  },
+  {
+    "id": "question-1759734396629",
+    "roundId": "round-1759730215082-28fqrj42l",
+    "type": "mcq",
+    "question": "aaanjk",
+    "options": [
+      "afa",
+      "aaafd",
+      "ddf",
+      "adfd"
+    ],
+    "correctAnswer": 1,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-06T07:06:36.629Z"
+  }
+]

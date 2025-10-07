@@ -1,0 +1,24 @@
+[
+  {
+    "id": "company-1756918703463",
+    "name": "abc",
+    "email": "abc@gmail.com",
+    "createdAt": "2025-09-03T16:58:23.464Z",
+    "description": "abc",
+    "website": "https://www.abc.com",
+    "industry": "technology",
+    "profileCompleted": true
+  },
+  {
+    "id": "company-1756961725388",
+    "name": "xyz",
+    "email": "xyz@gmail.com",
+    "createdAt": "2025-09-04T04:55:25.389Z"
+  },
+  {
+    "id": "company-1756976450956",
+    "name": "zsf",
+    "email": "zsf@gmail.com",
+    "createdAt": "2025-09-04T09:00:50.957Z"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "admin-1",
+    "email": "admin@platform.com",
+    "password": "$2a$10$KlR9SSfijySHTaulNSWWdeLB9.zyhsNAzSS00/HlRZ9LdiiVtkJDi",
+    "role": "admin",
+    "isFirstLogin": false
+  },
+  {
+    "id": "company-1756918703463",
+    "email": "abc@gmail.com",
+    "password": "$2a$10$3jFKdvczgroQK76xa9A1beGE0VdZYdZ4n6jX7HhBr9LGhKBqtXIwW",
+    "role": "company",
+    "isFirstLogin": false
+  },
+  {
+    "id": "candidate-1756920181874",
+    "email": "vishnu@gmail.com",
+    "password": "$2a$10$bOoDiNy4RA1ByFh5Q98GKOAdy7QCfGGwRGXbEdAxbk5lEmwPGAw6q",
+    "role": "candidate",
+    "isFirstLogin": false,
+    "companyId": "company-1756918703463"
+  },
+  {
+    "id": "company-1756961725388",
+    "email": "xyz@gmail.com",
+    "password": "$2a$10$la6owEUZghGBshC1E1XJ7eNQ89FIrW.nRoozhZSVonabfWziJlIoy",
+    "role": "company",
+    "isFirstLogin": true
+  },
+  {
+    "id": "company-1756976450956",
+    "email": "zsf@gmail.com",
+    "password": "$2a$10$peJnLwmzomJtHEir3lNR5.2.119sru7vadM7swjnftRywDWxFo/de",
+    "role": "company",
+    "isFirstLogin": true
+  }
+]

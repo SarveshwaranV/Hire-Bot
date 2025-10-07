@@ -1,0 +1,135 @@
+[
+  {
+    "id": "submission-1759057379044",
+    "questionId": "question-1759056904474",
+    "candidateId": "candidate-1756920181874",
+    "code": "str_input = input()      # take input from user\nprint(str_input[::-1])   # slice with step -1 to reverse the string\n",
+    "timeTaken": 339,
+    "submittedAt": "2025-09-28T11:02:59.044Z"
+  },
+  {
+    "id": "submission-1759058227577",
+    "questionId": "question-1759057572251",
+    "candidateId": "candidate-1756920181874",
+    "code": "strin = input()\nprint(strin.reverse())",
+    "timeTaken": 75,
+    "submittedAt": "2025-09-28T11:17:07.577Z"
+  },
+  {
+    "id": "submission-1759064797701",
+    "questionId": "question-1759064707361",
+    "interviewId": "interview-1759064689814",
+    "roundId": "round-1759064667318",
+    "candidateId": "candidate-1756920181874",
+    "answer": 0,
+    "code": null,
+    "language": null,
+    "testResults": null,
+    "score": 100,
+    "passedTests": null,
+    "totalTests": null,
+    "timeTaken": 4,
+    "submittedAt": "2025-09-28T13:06:37.701Z"
+  },
+  {
+    "id": "submission-1759064805971",
+    "questionId": "question-1759064725080",
+    "interviewId": "interview-1759064689814",
+    "roundId": "round-1759064667318",
+    "candidateId": "candidate-1756920181874",
+    "answer": 2,
+    "code": null,
+    "language": null,
+    "testResults": null,
+    "score": 100,
+    "passedTests": null,
+    "totalTests": null,
+    "timeTaken": 9,
+    "submittedAt": "2025-09-28T13:06:45.972Z"
+  },
+  {
+    "id": "submission-1759064861760",
+    "questionId": "question-1759064751434",
+    "interviewId": "interview-1759064689814",
+    "roundId": "round-1759064673076",
+    "candidateId": "candidate-1756920181874",
+    "answer": null,
+    "code": "str=input()\nprint(str[::-1])",
+    "language": "python",
+    "testResults": [
+      {
+        "input": "hello",
+        "actualOutput": "olleh",
+        "success": true,
+        "executionTime": "0.01s",
+        "memory": "3276KB",
+        "status": "Accepted",
+        "error": null
+      }
+    ],
+    "score": 100,
+    "passedTests": 1,
+    "totalTests": 1,
+    "timeTaken": 39,
+    "submittedAt": "2025-09-28T13:07:41.760Z"
+  },
+  {
+    "id": "submission-1759734289151",
+    "questionId": "question-1759730266780",
+    "interviewId": "interview-1759730240686",
+    "roundId": "round-1759730238016-mk4afgbw3",
+    "candidateId": "candidate-1756920181874",
+    "answer": null,
+    "code": "// Write your code here\nconsole.log(\"bbaa\")",
+    "language": "javascript",
+    "testResults": [
+      {
+        "input": "aabb",
+        "expectedOutput": "bbaa",
+        "actualOutput": "bbaa",
+        "success": true,
+        "executionTime": "0.024s",
+        "memory": "7992KB",
+        "status": "Accepted",
+        "error": null
+      }
+    ],
+    "score": 100,
+    "passedTests": 1,
+    "totalTests": 1,
+    "timeTaken": 61,
+    "submittedAt": "2025-10-06T07:04:49.151Z"
+  },
+  {
+    "id": "submission-1759734411828",
+    "questionId": "question-1759734378529",
+    "interviewId": "interview-1759730240686",
+    "roundId": "round-1759730215082-28fqrj42l",
+    "candidateId": "candidate-1756920181874",
+    "answer": 0,
+    "code": null,
+    "language": null,
+    "testResults": null,
+    "score": 100,
+    "passedTests": null,
+    "totalTests": null,
+    "timeTaken": 3,
+    "submittedAt": "2025-10-06T07:06:51.828Z"
+  },
+  {
+    "id": "submission-1759734418000",
+    "questionId": "question-1759734396629",
+    "interviewId": "interview-1759730240686",
+    "roundId": "round-1759730215082-28fqrj42l",
+    "candidateId": "candidate-1756920181874",
+    "answer": 2,
+    "code": null,
+    "language": null,
+    "testResults": null,
+    "score": 0,
+    "passedTests": null,
+    "totalTests": null,
+    "timeTaken": 8,
+    "submittedAt": "2025-10-06T07:06:58.000Z"
+  }
+]
