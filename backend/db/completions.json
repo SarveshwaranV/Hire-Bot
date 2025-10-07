@@ -52,5 +52,23 @@
     "totalScore": 0,
     "completedAt": "2025-10-06T07:07:00.609Z",
     "createdAt": "2025-10-06T07:07:00.627Z"
+  },
+  {
+    "id": "completion-1759855955495",
+    "candidateId": "candidate-1756920181874",
+    "interviewId": "interview-1759852858579",
+    "roundId": "round-1759852846644-bwyy4xvs1",
+    "totalScore": 0,
+    "completedAt": "2025-10-07T16:52:35.468Z",
+    "createdAt": "2025-10-07T16:52:35.495Z"
+  },
+  {
+    "id": "completion-1759856041282",
+    "candidateId": "candidate-1756920181874",
+    "interviewId": "interview-1759852858579",
+    "roundId": "round-1759852856575-cukaa9ipk",
+    "totalScore": 0,
+    "completedAt": "2025-10-07T16:54:01.267Z",
+    "createdAt": "2025-10-07T16:54:01.282Z"
   }
 ]

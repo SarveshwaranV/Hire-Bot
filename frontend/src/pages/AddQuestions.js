@@ -9,6 +9,7 @@ const AddQuestions = () => {
   const { user } = useAuth();
   const [questions, setQuestions] = useState([]);
   const [showAddQuestion, setShowAddQuestion] = useState(false);
+  const [showGenerateModal, setShowGenerateModal] = useState(false);
   const [roundType, setRoundType] = useState('mcq');
   const [roundData, setRoundData] = useState(null);
   const [questionForm, setQuestionForm] = useState({
@@ -19,6 +20,18 @@ const AddQuestions = () => {
     difficulty: 'medium',
     points: 1
   });
+  
+  // AI Generation State
+  const [generateForm, setGenerateForm] = useState({
+    topic: '',
+    difficulty: 'medium',
+    count: 3
+  });
+  const [generatedQuestions, setGeneratedQuestions] = useState([]);
+  const [selectedGenerated, setSelectedGenerated] = useState(new Set());
+  const [generating, setGenerating] = useState(false);
+  const [ollamaStatus, setOllamaStatus] = useState(null);
+  
   const [loading, setLoading] = useState(false);
   const [initialLoading, setInitialLoading] = useState(true);
   const [message, setMessage] = useState('');
@@ -34,7 +47,17 @@ const AddQuestions = () => {
     
     fetchRoundData();
     fetchQuestions();
+    checkOllamaStatus();
   }, [roundId, navigate]);
+
+  const checkOllamaStatus = async () => {
+    try {
+      const response = await axios.get('/api/ollama-status');
+      setOllamaStatus(response.data);
+    } catch (error) {
+      setOllamaStatus({ status: 'disconnected', ollamaRunning: false });
+    }
+  };
 
   const fetchRoundData = async () => {
     try {
@@ -54,7 +77,6 @@ const AddQuestions = () => {
       const response = await axios.get(`/api/questions/${roundId}`);
       setQuestions(response.data);
       
-      // Set round type from existing questions if available
       if (response.data.length > 0 && !roundData) {
         setRoundType(response.data[0].type);
       }
@@ -68,12 +90,101 @@ const AddQuestions = () => {
     }
   };
 
+  const handleGenerateQuestions = async () => {
+    if (!generateForm.topic.trim()) {
+      setMessage({ type: 'error', text: 'Please enter a topic' });
+      return;
+    }
+
+    setGenerating(true);
+    setMessage('');
+
+    try {
+      const response = await axios.post('/api/generate-mcq', {
+        topic: generateForm.topic,
+        difficulty: generateForm.difficulty,
+        count: parseInt(generateForm.count)
+      });
+
+      setGeneratedQuestions(response.data.questions);
+      setSelectedGenerated(new Set(response.data.questions.map((_, i) => i)));
+      setMessage({ type: 'success', text: `Generated ${response.data.questions.length} questions successfully!` });
+      setTimeout(() => setMessage(''), 3000);
+    } catch (error) {
+      console.error('Error generating questions:', error);
+      setMessage({ 
+        type: 'error', 
+        text: error.response?.data?.error || 'Failed to generate questions. Make sure Ollama is running.' 
+      });
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  const handleAddGeneratedQuestions = async () => {
+    const questionsToAdd = Array.from(selectedGenerated).map(index => generatedQuestions[index]);
+    
+    if (questionsToAdd.length === 0) {
+      setMessage({ type: 'error', text: 'Please select at least one question' });
+      return;
+    }
+
+    setLoading(true);
+    let addedCount = 0;
+    let failedCount = 0;
+
+    for (const genQuestion of questionsToAdd) {
+      try {
+        const questionData = {
+          roundId,
+          type: 'mcq',
+          question: genQuestion.question,
+          options: genQuestion.options,
+          correctAnswer: genQuestion.correctAnswer,
+          difficulty: genQuestion.difficulty,
+          points: genQuestion.difficulty === 'easy' ? 1 : genQuestion.difficulty === 'medium' ? 2 : 3
+        };
+
+        await axios.post('/api/questions', questionData);
+        addedCount++;
+      } catch (error) {
+        console.error('Error adding question:', error);
+        failedCount++;
+      }
+    }
+
+    setLoading(false);
+    
+    if (addedCount > 0) {
+      setMessage({ type: 'success', text: `Added ${addedCount} question${addedCount > 1 ? 's' : ''} successfully!` });
+      fetchQuestions();
+      setShowGenerateModal(false);
+      setGeneratedQuestions([]);
+      setSelectedGenerated(new Set());
+      setGenerateForm({ topic: '', difficulty: 'medium', count: 3 });
+      setTimeout(() => setMessage(''), 3000);
+    }
+    
+    if (failedCount > 0) {
+      setMessage({ type: 'error', text: `Failed to add ${failedCount} question${failedCount > 1 ? 's' : ''}` });
+    }
+  };
+
+  const toggleQuestionSelection = (index) => {
+    const newSelected = new Set(selectedGenerated);
+    if (newSelected.has(index)) {
+      newSelected.delete(index);
+    } else {
+      newSelected.add(index);
+    }
+    setSelectedGenerated(newSelected);
+  };
+
   const handleAddQuestion = async (e) => {
     e.preventDefault();
     setLoading(true);
     setMessage('');
 
-    // Validation
     if (!questionForm.question.trim()) {
       setMessage({ type: 'error', text: 'Question is required' });
       setLoading(false);
@@ -122,7 +233,6 @@ const AddQuestions = () => {
       await axios.post('/api/questions', questionData);
       setMessage({ type: 'success', text: 'Question added successfully!' });
       
-      // Reset form
       setQuestionForm({
         question: '',
         options: ['', '', '', ''],
@@ -134,8 +244,6 @@ const AddQuestions = () => {
       
       setShowAddQuestion(false);
       fetchQuestions();
-      
-      // Clear message after 3 seconds
       setTimeout(() => setMessage(''), 3000);
     } catch (error) {
       console.error('Error adding question:', error);
@@ -205,7 +313,6 @@ const AddQuestions = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
@@ -215,18 +322,29 @@ const AddQuestions = () => {
                 {roundData ? `${roundData.roundName} - ${roundData.type?.toUpperCase()} Round` : `Round ID: ${roundId}`}
               </p>
             </div>
-            <div className="flex space-x-4">
+            <div className="flex space-x-3">
+              {roundType === 'mcq' && ollamaStatus?.mcqModelAvailable && (
+                <button
+                  onClick={() => setShowGenerateModal(true)}
+                  className="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors flex items-center space-x-2"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
+                  <span>Generate with AI</span>
+                </button>
+              )}
               <button
                 onClick={() => setShowAddQuestion(true)}
                 className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
               >
-                Add Question
+                Add Manually
               </button>
               <button
                 onClick={() => navigate('/company')}
                 className="px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
               >
-                Back to Dashboard
+                Back
               </button>
             </div>
           </div>
@@ -244,7 +362,6 @@ const AddQuestions = () => {
           </div>
         )}
 
-        {/* Round Type Display */}
         {roundData && (
           <div className="bg-white p-4 rounded-lg border mb-6">
             <div className="flex items-center justify-between">
@@ -265,7 +382,6 @@ const AddQuestions = () => {
           </div>
         )}
 
-        {/* Questions List */}
         <div className="bg-white rounded-xl shadow-sm border">
           <div className="p-6 border-b">
             <h3 className="text-lg font-semibold text-gray-900">Questions ({questions.length})</h3>
@@ -278,13 +394,7 @@ const AddQuestions = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <p className="text-lg mb-2">No questions added yet</p>
-                <p className="text-sm text-gray-400 mb-4">Add your first question to get started.</p>
-                <button
-                  onClick={() => setShowAddQuestion(true)}
-                  className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-                >
-                  Add Question
-                </button>
+                <p className="text-sm text-gray-400 mb-4">Add questions manually or generate with AI.</p>
               </div>
             ) : (
               <div className="space-y-6">
@@ -379,7 +489,197 @@ const AddQuestions = () => {
         </div>
       </main>
 
-      {/* Add Question Modal */}
+      {/* AI Generation Modal */}
+      {showGenerateModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-xl shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div className="p-6">
+              <div className="flex justify-between items-center mb-6">
+                <div>
+                  <h3 className="text-xl font-semibold text-gray-900">Generate MCQ Questions with AI</h3>
+                  <p className="text-sm text-gray-500 mt-1">Powered by Ollama</p>
+                </div>
+                <button
+                  onClick={() => {
+                    setShowGenerateModal(false);
+                    setGeneratedQuestions([]);
+                    setSelectedGenerated(new Set());
+                  }}
+                  className="text-gray-400 hover:text-gray-600"
+                >
+                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+
+              {generatedQuestions.length === 0 ? (
+                <div className="space-y-6">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      Topic *
+                    </label>
+                    <input
+                      type="text"
+                      value={generateForm.topic}
+                      onChange={(e) => setGenerateForm({...generateForm, topic: e.target.value})}
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      placeholder="e.g., JavaScript Arrays, Python Loops, Data Structures"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Difficulty Level
+                      </label>
+                      <select
+                        value={generateForm.difficulty}
+                        onChange={(e) => setGenerateForm({...generateForm, difficulty: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      >
+                        <option value="very-easy">Very Easy</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                        <option value="very-hard">Very Hard</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Number of Questions
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="10"
+                        value={generateForm.count}
+                        onChange={(e) => setGenerateForm({...generateForm, count: e.target.value})}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500"
+                      />
+                    </div>
+                  </div>
+
+                  <button
+                    onClick={handleGenerateQuestions}
+                    disabled={generating || !generateForm.topic.trim()}
+                    className="w-full px-4 py-3 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center space-x-2"
+                  >
+                    {generating ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
+                        <span>Generating Questions...</span>
+                      </>
+                    ) : (
+                      <>
+                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                        <span>Generate Questions</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <h4 className="font-medium text-gray-900">Generated Questions</h4>
+                      <p className="text-sm text-gray-500">
+                        {selectedGenerated.size} of {generatedQuestions.length} selected
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => {
+                        setGeneratedQuestions([]);
+                        setSelectedGenerated(new Set());
+                      }}
+                      className="px-3 py-1.5 text-sm bg-gray-100 text-gray-700 hover:bg-gray-200 rounded-lg transition-colors"
+                    >
+                      Regenerate
+                    </button>
+                  </div>
+
+                  <div className="space-y-4 max-h-96 overflow-y-auto">
+                    {generatedQuestions.map((genQ, index) => (
+                      <div 
+                        key={index} 
+                        className={`border rounded-lg p-4 transition-all ${
+                          selectedGenerated.has(index) 
+                            ? 'border-purple-300 bg-purple-50' 
+                            : 'border-gray-200 bg-white'
+                        }`}
+                      >
+                        <div className="flex items-start space-x-3">
+                          <input
+                            type="checkbox"
+                            checked={selectedGenerated.has(index)}
+                            onChange={() => toggleQuestionSelection(index)}
+                            className="mt-1 h-4 w-4 text-purple-600 rounded focus:ring-purple-500"
+                          />
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 mb-2">
+                              <span className="font-medium text-gray-900">Question {index + 1}</span>
+                              <span className={`px-2 py-0.5 rounded-full text-xs ${
+                                genQ.difficulty === 'easy' || genQ.difficulty === 'very-easy' 
+                                  ? 'bg-green-100 text-green-800' :
+                                genQ.difficulty === 'medium' 
+                                  ? 'bg-yellow-100 text-yellow-800' :
+                                'bg-red-100 text-red-800'
+                              }`}>
+                                {genQ.difficulty}
+                              </span>
+                            </div>
+                            <p className="text-gray-700 mb-3">{genQ.question}</p>
+                            <div className="space-y-1.5">
+                              {genQ.options.map((option, optIndex) => (
+                                <div 
+                                  key={optIndex} 
+                                  className={`p-2 rounded text-sm ${
+                                    optIndex === genQ.correctAnswer 
+                                      ? 'bg-green-100 border border-green-300 text-green-900' 
+                                      : 'bg-gray-50 text-gray-700'
+                                  }`}
+                                >
+                                  {String.fromCharCode(65 + optIndex)}. {option}
+                                  {optIndex === genQ.correctAnswer && (
+                                    <span className="ml-2 text-green-700 text-xs font-medium">✓ Correct</span>
+                                  )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="flex space-x-3 pt-4 border-t">
+                    <button
+                      onClick={() => {
+                        setGeneratedQuestions([]);
+                        setSelectedGenerated(new Set());
+                      }}
+                      className="flex-1 px-4 py-2 text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      onClick={handleAddGeneratedQuestions}
+                      disabled={loading || selectedGenerated.size === 0}
+                      className="flex-1 px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
+                    >
+                      {loading ? 'Adding...' : `Add Selected (${selectedGenerated.size})`}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Add Question Modal */}
       {showAddQuestion && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
           <div className="bg-white rounded-xl shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">

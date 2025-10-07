@@ -1538,6 +1538,14 @@ app.get('/api/health', (req, res) => {
     judge0_configured: JUDGE0_API_KEY && JUDGE0_API_KEY !== 'your-rapidapi-key'
   });
 });
+const mcqGenerationRoutes = require('./routes/mcqGeneration');
+
+
+app.use('/api', mcqGenerationRoutes);
+
+
+
+app.use('/api', mcqGenerationRoutes);
 
 app.get('/api/admin/database-stats', authenticateToken, requireRole('admin'), async (req, res) => {
   try {

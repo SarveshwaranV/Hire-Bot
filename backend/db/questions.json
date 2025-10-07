@@ -235,5 +235,96 @@
     "points": 1,
     "createdBy": "company-1756918703463",
     "createdAt": "2025-10-06T07:06:36.629Z"
+  },
+  {
+    "id": "question-1759852939815",
+    "roundId": "round-1759852846644-bwyy4xvs1",
+    "type": "mcq",
+    "question": "dasfd",
+    "options": [
+      "vishnu",
+      "thiru",
+      "sarvesh",
+      "dhanooosh"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-07T16:02:19.815Z"
+  },
+  {
+    "id": "question-1759852956374",
+    "roundId": "round-1759852856575-cukaa9ipk",
+    "type": "coding",
+    "question": "faa",
+    "options": null,
+    "correctAnswer": null,
+    "testCases": [
+      {
+        "input": "afa",
+        "output": "afads",
+        "description": ""
+      }
+    ],
+    "difficulty": "medium",
+    "points": 1,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-07T16:02:36.374Z"
+  },
+  {
+    "id": "question-1759860945965",
+    "roundId": "round-1759852846644-bwyy4xvs1",
+    "type": "mcq",
+    "question": "Which one of the following data structures in Python allows unordered collection of items?",
+    "options": [
+      "List",
+      "Stack",
+      "Dictionary",
+      "Queue"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 2,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-07T18:15:45.965Z"
+  },
+  {
+    "id": "question-1759860945977",
+    "roundId": "round-1759852846644-bwyy4xvs1",
+    "type": "mcq",
+    "question": "What does 'f-string' in Python represent?",
+    "options": [
+      "A string formatted with f-notation for placeholders",
+      "Function to create a new string",
+      "Class for creating a new file",
+      "Method to reverse a given string"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 2,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-07T18:15:45.977Z"
+  },
+  {
+    "id": "question-1759860945987",
+    "roundId": "round-1759852846644-bwyy4xvs1",
+    "type": "mcq",
+    "question": "What is the primary purpose of the 'del' keyword in Python?",
+    "options": [
+      "To delete an object from memory",
+      "To define a new function",
+      "To assign a new value to a variable",
+      "To create a loop"
+    ],
+    "correctAnswer": 0,
+    "testCases": null,
+    "difficulty": "medium",
+    "points": 2,
+    "createdBy": "company-1756918703463",
+    "createdAt": "2025-10-07T18:15:45.987Z"
   }
 ]
